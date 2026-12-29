@@ -73,12 +73,21 @@
 .dish{transition:transform .25s ease-out}.dish.pop{animation:pop .5s cubic-bezier(.2,1.4,.4,1) backwards;animation-delay:calc(var(--i)*60ms)}@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.9)}}
 .button,.add-button,.category{position:relative;overflow:hidden}.button:active,.add-button:active,.feature-tile:active{transform:scale(.93)}
 .button-primary:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffffaa,transparent 65%);transform:translateX(-120%);animation:shine 4s infinite}@keyframes shine{25%,100%{transform:translateX(120%)}}
-.net{display:block;margin:0 auto 10px;background:var(--coral);color:#fff;font-size:1.1rem}
 .ripple{position:fixed;z-index:90;width:44px;height:44px;margin:-22px;border:3px solid var(--sea);border-radius:50%;pointer-events:none}.bit{position:fixed;z-index:90;font-size:1.8rem;pointer-events:none;left:0;top:0}
 .calm-btn{display:block;margin:0 auto 12px;min-height:44px;background:none;color:inherit;text-decoration:underline}
 body.calm .sea{display:none}body.calm *:not(.intro-screen *,.wave-transition *),body.calm *:after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
 </style>
-</head>
+<style>
+.dish,.feature-tile,.service-card,.page-card,.summary-box,.say{border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}.button,.add-button,.cart-trigger{border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink)}.button:active,.add-button:active{box-shadow:none}
+.dish:hover{animation:jelly .6s}@keyframes jelly{30%{transform:scale(1.03,.96)}55%{transform:scale(.97,1.03)}}
+.quick-nav .is-active .quick-nav-icon{animation:hop .7s}@keyframes hop{40%{transform:translateY(-12px) scale(1.4) rotate(-12deg)}}
+.crab{width:76px;flex:none;padding:0}.crab svg,.crab img{width:100%;display:block}.eye{animation:blink 3.5s infinite;transform-box:fill-box;transform-origin:center}@keyframes blink{94%{transform:scaleY(.1)}}
+.claw{animation:snap 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}@keyframes snap{50%{transform:rotate(18deg)}}
+.word{display:inline-block;animation:drop .7s cubic-bezier(.2,1.6,.4,1) backwards}@keyframes drop{from{opacity:0;transform:translateY(-35px) rotate(-8deg)}}
+.tide{height:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='34'%3E%3Cpath d='M0 18Q30 0 60 18T120 18V34H0Z' fill='%2309232a'/%3E%3C/svg%3E") repeat-x;margin-bottom:-31px;animation:flow 4s linear infinite}@keyframes flow{to{background-position:120px 0}}
+.search{display:block;font-weight:700;font-size:1.15rem;margin-bottom:18px}.search input{display:block;width:100%;min-height:58px;margin-top:8px;padding:12px 20px;border:3px solid var(--ink);border-radius:99px;background:#fff;box-shadow:5px 5px 0 var(--sea)}
+.dish-art img{width:100%;height:100%;object-fit:cover;position:absolute}
+</style></head>
 <body>
   <div class="intro-screen play" id="introScreen" role="dialog" aria-label="Entrando a La Gran Concha Norteña">
     <div class="intro-stage">
@@ -324,10 +333,8 @@ const oldRefresh=refresh;refresh=()=>{oldRefresh();update()};
 const icon=d=>/pulpo/i.test(d.name)?'🐙':/langostino/i.test(d.name)?'🦐':/concha|chorito|pantera/i.test(d.name)?'🐚':/pato/i.test(d.name)?'🦆':/cabrito|seco/i.test(d.name)?'🍲':/pollo|cuy|lomo|papa|tamal|choclo/i.test(d.name)?'🍽️':d.category==='Bebidas'?'🥤':d.category==='Cócteles'?'🍹':/arroz|chaufa|tacu/i.test(d.name)?'🥘':'🐟';
 const dress=()=>$$('#menuGrid .dish').forEach((card,i)=>{const d=dishes.find(d=>d.id===+card.querySelector('[data-value]').dataset.value);card.querySelector('.dish-art').append(make('b','',icon(d)));card.style.setProperty('--i',i);card.classList.add('pop');card.addEventListener('animationend',e=>{if(e.target===card)card.classList.remove('pop')})});
 new MutationObserver(dress).observe($('#menuGrid'),{childList:true});dress();
-const net=make('button','button net','🎣 ¿No sabes qué pedir? Lanza la red');$('#menuGrid').before(net);
 const fly=(char,from,to,ms,delay=0)=>{const b=make('span','bit',char);document.body.append(b);b.animate([{transform:`translate(${from[0]}px,${from[1]}px) scale(1.8)`},{transform:`translate(${(from[0]+to[0])/2}px,${Math.min(from[1],to[1])-90}px) rotate(180deg)`},{transform:`translate(${to[0]}px,${to[1]}px) scale(.6) rotate(360deg)`,opacity:.3}],{duration:ms,delay,easing:'ease-in-out',fill:'both'}).onfinish=()=>b.remove()};
 const mid=()=>[innerWidth/2-15,innerHeight/2];
-net.onclick=()=>{if(!state.confirmed)return welcome();net.disabled=true;const d=dishes[Math.floor(Math.random()*dishes.length)];fly('🕸️',[innerWidth,0],mid(),800);setTimeout(()=>{net.disabled=false;acts['open-dish'](d.id);toast(`¡Pescaste: ${d.name}!`)},800)};
 const add=acts['add-dish'];acts['add-dish']=v=>{const n=units(state.cart),icn=icon(selectedDish);add(v);if(units(state.cart)>n&&!calm){const r=$('.cart-trigger').getBoundingClientRect();fly(icn,mid(),[r.x+20,r.y],900);$('.cart-trigger').animate([{transform:'scale(1)'},{transform:'scale(1.2)'},{transform:'scale(1)'}],{duration:400,delay:850})}};
 const conf=acts['confirm-order'];acts['confirm-order']=v=>{const n=state.batches.length;conf(v);if(state.batches.length>n&&!calm)for(let i=0;i<18;i++)fly(['🐚','⭐','🐠','🦐'][i%4],mid(),[Math.random()*innerWidth,innerHeight*(.3+Math.random()*.6)],1300,500+i*25)};
 document.addEventListener('pointerdown',e=>{if(calm||$('dialog[open]'))return;const r=make('span','ripple');r.style.cssText=`left:${e.clientX}px;top:${e.clientY}px`;document.body.append(r);r.animate([{transform:'scale(.2)',opacity:1},{transform:'scale(1.8)',opacity:0}],500).onfinish=()=>r.remove()});
@@ -335,5 +342,27 @@ $$('.feature-tile').forEach((t,i)=>{sea(t,[['🐟','🦐','🥤'][i]],5);t.addEv
 update();
 })();
 </script>
-</body>
+<script>
+(()=>{
+const crab='<svg viewBox="0 0 100 80" aria-hidden="true" stroke="#102b31" stroke-width="3" fill="#f0694a"><path d="M22 58 8 70M30 64 22 77M78 58 92 70M70 64 78 77" fill="none"/><g class="claw"><path d="M20 42C-2 40 0 10 18 12L15 24 27 16C36 28 30 38 20 42Z"/></g><g class="claw"><path d="M80 42C102 40 100 10 82 12L85 24 73 16C64 28 70 38 80 42Z"/></g><ellipse cx="50" cy="53" rx="33" ry="21"/><g class="eye" fill="#fff"><circle cx="39" cy="29" r="10"/><circle cx="61" cy="29" r="10"/><circle cx="40" cy="30" r="3" fill="#102b31"/><circle cx="60" cy="30" r="3" fill="#102b31"/></g><path d="M39 57Q50 68 61 57" fill="none"/></svg>';
+$('.crab').innerHTML=crab;
+const h1=$('#heroTitle');h1.setAttribute('aria-label',h1.textContent);h1.innerHTML=h1.textContent.split(' ').map((w,i)=>`<span class="word" aria-hidden="true" style="animation-delay:${3.6+i*.12}s">${w}</span>`).join(' ');
+setTimeout(()=>$$('.word').forEach(x=>x.style.animation='none'),5200);
+const tide=document.createElement('div');tide.className='tide';$('.footer').before(tide);
+const box=document.createElement('label');box.className='search';box.innerHTML='🔍 ¿No encuentras tu pedido? Búscalo aquí<input id="q" type="search" placeholder="Ej.: pulpo, arroz, chicha" autocomplete="off">';$('#menuGrid').before(box);
+const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+$('#q').addEventListener('input',e=>{const q=plain(e.target.value);if(!q)return renderMenu();const found=dishes.filter(d=>q.split(/\s+/).every(w=>plain(`${d.name} ${d.description} ${d.category}`).includes(w))).sort((x,y)=>plain(y.name).split(" ").includes(q)-plain(x.name).split(" ").includes(q));
+ $('#categoryKicker').textContent='Búsqueda';$('#categoryTitle').textContent=found.length===1?'1 plato encontrado':`${found.length} platos encontrados`;
+ $('#menuGrid').innerHTML=found.map(d=>`<article class="dish"><div class="dish-art" aria-hidden="true"></div><div class="dish-body"><div class="dish-top"><h3>${esc(d.name)}</h3><span class="price">${money(d.price)}</span></div><p>${esc(d.description)}</p><div class="dish-foot"><span class="tag">${esc(d.category)}</span><button class="add-button" data-action="open-dish" data-value="${d.id}" aria-label="Agregar ${esc(d.name)}">Agregar</button></div></div></article>`).join('')||'<div class="page-card">🐙 No encontramos ese plato. Prueba con otra palabra o pregunta al mesero.</div>'});
+const cat=acts.category;acts.category=v=>{$('#q').value='';cat(v)};
+const find=document.createElement('button');find.className='button button-ghost';find.textContent='🔍 Buscar un plato';$('.hero-actions').append(find);find.onclick=()=>{showPage('menu');setTimeout(()=>{$('#q').scrollIntoView({block:'center'});$('#q').focus({preventScroll:true})},700)};
+/* imágenes opcionales en la carpeta img/ */
+const load=(src,ok)=>{const i=new Image();i.alt='';i.onload=()=>ok(i);i.src=src};
+load('img/cangrejo.png',i=>$('.crab').replaceChildren(i));
+load('img/fondo-portada.jpg',i=>$('.hero').style.background=`linear-gradient(#09232acc,#09232a66),url(${i.src}) center/cover`);
+const art={},paint=()=>$$('#menuGrid .dish').forEach(c=>{const d=dishes.find(d=>d.id===+c.querySelector('[data-value]').dataset.value),src=art[d.category];if(src&&!c.querySelector('img')){const i=new Image();i.src=src;i.alt='';c.querySelector('.dish-art').replaceChildren(i)}});
+categories.forEach(c=>load(`img/${plain(c.name).replace(/ /g,'-')}.png`,i=>{art[c.name]=i.src;paint()}));
+new MutationObserver(paint).observe($('#menuGrid'),{childList:true});
+})();
+</script></body>
 </html>
