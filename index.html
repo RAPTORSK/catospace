@@ -87,6 +87,10 @@ body.calm .sea{display:none}body.calm *:not(.intro-screen *,.wave-transition *),
 .tide{height:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='34'%3E%3Cpath d='M0 18Q30 0 60 18T120 18V34H0Z' fill='%2309232a'/%3E%3C/svg%3E") repeat-x;margin-bottom:-31px;animation:flow 4s linear infinite}@keyframes flow{to{background-position:120px 0}}
 .search{display:block;font-weight:700;font-size:1.15rem;margin-bottom:18px}.search input{display:block;width:100%;min-height:58px;margin-top:8px;padding:12px 20px;border:3px solid var(--ink);border-radius:99px;background:#fff;box-shadow:5px 5px 0 var(--sea)}
 .dish-art img{width:100%;height:100%;object-fit:cover;position:absolute}
+</style>
+<style>
+  .menu-tools{padding-top:12px}.menu-empty{grid-column:1/-1}.guide{position:relative}.guide-close{margin-left:auto;width:36px;height:36px;border:2px solid var(--ink);border-radius:50%;background:var(--paper);color:var(--ink);font-weight:800;line-height:1}.guide.is-collapsed .say{display:none}.guide.is-collapsed{max-width:110px}.dish,.feature-tile,.service-card,.page-card,.summary-box,.say{border-width:2px;box-shadow:0 8px 0 #09232a1c}.button,.add-button,.cart-trigger{border-width:2px;box-shadow:0 3px 0 #09232a40}.button:active,.add-button:active,.cart-trigger:active{box-shadow:none}
+  @media(max-width:620px){.guide{gap:8px}.guide .crab{width:60px}.guide-close{width:32px;height:32px}.say{font-size:.9rem}.menu-tools{padding-top:8px}}
 </style></head>
 <body>
   <div class="intro-screen play" id="introScreen" role="dialog" aria-label="Entrando a La Gran Concha Norteña">
@@ -153,6 +157,7 @@ body.calm .sea{display:none}body.calm *:not(.intro-screen *,.wave-transition *),
         <div class="section-head reveal"><div><div class="section-kicker">Carta digital</div><h2 class="section-title" id="menuPageTitle">Elige lo que quieres disfrutar.</h2></div><p class="section-intro">Revisa cada categoría, agrega tus platos y confirma una tanda cuando estés listo.</p></div>
       </section>
       <nav class="categories" aria-label="Categorías de la carta"><div class="shell categories-inner" id="categories"></div></nav>
+      <div class="shell menu-tools"><label class="search" for="dishSearch">Busca un plato<input id="dishSearch" type="search" inputmode="search" placeholder="Ej.: ceviche, chicharrón o chicha" autocomplete="off"></label></div>
       <section class="shell section" aria-labelledby="categoryTitle" aria-live="polite"><div class="section-head"><div><div class="section-kicker" id="categoryKicker">Ceviches</div><h2 class="section-title" id="categoryTitle">Frescos, cítricos y del mar.</h2></div></div><div class="menu-grid" id="menuGrid"></div></section>
     </div>
 
@@ -177,7 +182,7 @@ body.calm .sea{display:none}body.calm *:not(.intro-screen *,.wave-transition *),
     </section>
   </main>
 
-  <footer class="footer"><div class="shell footer-grid"><div><div class="brand"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 58 5 30Q9 5 32 5t27 25Z" fill="#e6bb69"/><path d="M32 58V8M32 58 15 12M32 58 49 12" stroke="#09232a" stroke-width="2"/><path d="M7 31h50" stroke="#d86645" stroke-width="4"/></svg><span class="brand-name">La Gran Concha Norteña</span></div><p>Lo mejor en pescados, mariscos y comida criolla. Gracias por visitarnos.</p><small>Urb. Manuel Prado, Av. Machupicchu J-8 · Cusco</small></div><div class="footer-links"><a href="https://wa.me/51967781862" target="_blank" rel="noopener noreferrer">Reservas por WhatsApp</a><a href="https://instagram.com/lagranconchanortena" target="_blank" rel="noopener noreferrer">Instagram</a></div></div></footer>
+  <footer class="footer"><div class="shell footer-grid"><div><div class="brand"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 58 5 30Q9 5 32 5t27 25Z" fill="#e6bb69"/><path d="M32 58V8M32 58 15 12M32 58 49 12" stroke="#09232a" stroke-width="2"/><path d="M7 31h50" stroke="#d86645" stroke-width="4"/></svg><span class="brand-name">La Gran Concha Norteña</span></div><p>Lo mejor en pescados, mariscos y comida criolla. Gracias por visitarnos.</p><small>Urb. Manuel Prado, Av. Machupicchu J-8 · Cusco</small></div><div class="footer-links"><a href="https://wa.me/51967781862" target="_blank" rel="noopener noreferrer">Reservas por WhatsApp</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Urb.+Manuel+Prado+Av.+Machupicchu+J-8+Cusco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar</a><a href="https://instagram.com/lagranconchanortena" target="_blank" rel="noopener noreferrer">Instagram</a></div></div></footer>
 
   <div class="backdrop" id="backdrop" data-action="close-cart"></div>
   <aside class="drawer" id="drawer" aria-label="Mi pedido" aria-hidden="true"><div class="drawer-head"><h2 id="cartTitle">Mi pedido</h2><button class="close" data-action="close-cart" aria-label="Cerrar pedido">×</button></div><div class="drawer-body" id="cartBody" aria-live="polite"></div><div class="drawer-foot" id="cartFoot"></div></aside>
@@ -266,7 +271,7 @@ body.calm .sea{display:none}body.calm *:not(.intro-screen *,.wave-transition *),
     }
     function renderMenu(){
       const group=categories.find(c=>c.name===activeCategory);$('#categoryKicker').textContent=activeCategory;$('#categoryTitle').textContent=group.title;
-      const list=dishes.filter(d=>d.category===activeCategory);$('#menuGrid').innerHTML=!list.length?'<div class="page-card">Consulta las guarniciones disponibles con tu mesero.</div>':list.map(d=>`<article class="dish reveal visible"><div class="dish-art" aria-hidden="true"><span>${categoryIcon(d.category)}</span></div><div class="dish-body"><div class="dish-top"><h3>${esc(d.name)}</h3><span class="price">${money(d.price)}</span></div><p>${esc(d.description)}</p><div class="dish-foot"><span class="tag">${d.tag||'La casa'}</span><button class="add-button" data-action="open-dish" data-value="${d.id}" aria-label="Ver y agregar ${esc(d.name)}">Agregar</button></div></div></article>`).join('')}
+      const query=($('#dishSearch')?.value||'').trim().toLowerCase();const list=dishes.filter(d=>d.category===activeCategory&&(!query||`${d.name} ${d.description}`.toLowerCase().includes(query)));$('#menuGrid').innerHTML=!list.length?`<div class="page-card menu-empty"><h3>No encontramos ese plato</h3><p>Prueba con otro nombre o consulta las opciones disponibles con tu mesero.</p></div>`:list.map(d=>`<article class="dish reveal visible"><div class="dish-art" aria-hidden="true"><span>${categoryIcon(d.category)}</span></div><div class="dish-body"><div class="dish-top"><h3>${esc(d.name)}</h3><span class="price">${money(d.price)}</span></div><p>${esc(d.description)}</p><div class="dish-foot"><span class="tag">${d.tag||'La casa'}</span><button class="add-button" data-action="open-dish" data-value="${d.id}" aria-label="Ver y agregar ${esc(d.name)}">Agregar</button></div></div></article>`).join('')}
     
     const stepper=(kind,key,i)=>`<div class="qty"><button data-action="${kind}-qty" data-value="${key}|-1" aria-label="Quitar uno de ${esc(i.name)}">−</button><span>${i.qty}</span><button data-action="${kind}-qty" data-value="${key}|1" aria-label="Agregar uno de ${esc(i.name)}">+</button><button class="text-button" data-action="${kind}-remove" data-value="${key}">Eliminar</button></div>`;
     const note=(key,i)=>`<input class="line-note" data-note="${key}" value="${esc(i.note)}" maxlength="140" placeholder="Comentario (ej.: sin ají)" aria-label="Comentario para ${esc(i.name)}">`;
@@ -286,8 +291,9 @@ body.calm .sea{display:none}body.calm *:not(.intro-screen *,.wave-transition *),
     function drawer(open){const d=$('#drawer');d.classList.toggle('open',open);$('#backdrop').classList.toggle('open',open);d.setAttribute('aria-hidden',!open);d.inert=!open;document.body.style.overflow=open?'hidden':'';if(open)setTimeout(()=>d.querySelector('.close').focus(),60)}
     function welcome(){if(!state.confirmed&&!$('#welcomeModal').open)$('#welcomeModal').showModal()}
     function observeReveals(){$$('.reveal').forEach(e=>e.classList.add('visible'))}
-    function showPage(page){waveTimers.forEach(clearTimeout);drawer(false);$$('.quick-nav [data-page]').forEach(i=>{const on=i.dataset.page===page;i.classList.toggle('is-active',on);on?i.setAttribute('aria-current','page'):i.removeAttribute('aria-current')});const w=$('#waveTransition');w.classList.remove('play');if(page===currentPage){scrollTo({top:0,behavior:'smooth'});return}void w.offsetWidth;w.classList.add('play');
-      waveTimers=[setTimeout(()=>{$$('[data-page-view]').forEach(v=>v.hidden=v.dataset.pageView!==page);currentPage=page;scrollTo({top:0,behavior:'instant'})},500),setTimeout(()=>w.classList.remove('play'),1120)]}
+    function showPage(page){const valid=['home','menu','order','help','account'].includes(page)?page:'home';waveTimers.forEach(clearTimeout);drawer(false);$$('.quick-nav [data-page]').forEach(i=>{const on=i.dataset.page===valid;i.classList.toggle('is-active',on);on?i.setAttribute('aria-current','page'):i.removeAttribute('aria-current')});const hashes={home:'#inicio',menu:'#carta',order:'#pedido',help:'#ayuda',account:'#cuenta'};history.replaceState(null,'',hashes[valid]);const w=$('#waveTransition');w.classList.remove('play');if(valid===currentPage){scrollTo({top:0,behavior:'smooth'});return}void w.offsetWidth;w.classList.add('play');
+      waveTimers=[setTimeout(()=>{$$('[data-page-view]').forEach(v=>v.hidden=v.dataset.pageView!==valid);currentPage=valid;scrollTo({top:0,behavior:'instant'})},500),setTimeout(()=>w.classList.remove('play'),1120)]}
+    function routeFromHash(){const hash=location.hash.replace('#','');const page={inicio:'home',carta:'menu',pedido:'order',ayuda:'help',cuenta:'account'}[hash];if(page&&page!==currentPage)showPage(page)}
     function finishIntro(){if(introDone)return;introDone=true;const i=$('#introScreen');i.classList.add('is-leaving');setTimeout(()=>{i.remove();welcome()},500)}
     function lock(){if(busy)return false;busy=true;setTimeout(()=>busy=false,600);return true}
     const acts={'skip-intro':finishIntro,'confirm-table':()=>{state.confirmed=true;save();$('#welcomeModal').close();toast(`Mesa ${table} confirmada`)},'open-cart':()=>drawer(true),'close-cart':()=>drawer(false),
@@ -305,11 +311,12 @@ body.calm .sea{display:none}body.calm *:not(.intro-screen *,.wave-transition *),
       'skip-batch':v=>{modalBatch=v;$('#skipModal').showModal()},'close-skip':()=>$('#skipModal').close(),'confirm-skip':()=>{const b=pending().find(b=>b.id===modalBatch);$('#skipModal').close();if(b){b.sent=true;refresh();toast('Enviado a cocina. Ya no se puede modificar')}}};
     document.addEventListener('click',e=>{const el=e.target.closest('[data-action],[data-page]');if(!el)return;if(el.dataset.page){e.preventDefault();return showPage(el.dataset.page)}const{action,value}=el.dataset;acts[action]?.(value);if(!el.isConnected&&value!==undefined)$(`[data-action="${action}"][data-value="${CSS.escape(value)}"]`)?.focus()});
     document.addEventListener('input',e=>{const k=e.target.dataset.note;if(!k)return;const[id,x]=k.split('|'),item=id==='c'?state.cart[x]:pending().find(b=>b.id===id)?.items[x];if(item){item.note=e.target.value;save()}});
+    $('#dishSearch')?.addEventListener('input',renderMenu);
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#drawer').classList.contains('open'))drawer(false)});
     $('#welcomeModal').addEventListener('close',()=>setTimeout(welcome,50));
     $('#tableLabel').textContent=`Mesa ${table}`;$('#sessionTitle').textContent=`Mesa ${table} lista para pedir`;$('#welcomeTitle').textContent=`¿Estás en la mesa ${table}?`;
-    renderCategories();renderMenu();drawer(false);observeReveals();$('.quick-nav [data-page="home"]').classList.add('is-active');refresh();updateBatches();
-    setTimeout(finishIntro,3600);setInterval(updateBatches,500);
+    renderCategories();renderMenu();drawer(false);observeReveals();showPage('home');refresh();updateBatches();window.addEventListener('hashchange',routeFromHash);
+    setTimeout(()=>{routeFromHash();finishIntro()},3600);setInterval(updateBatches,500);
   </script>
 <script>
 (()=>{
@@ -323,11 +330,12 @@ const toggle=make('button','calm-btn');$('.footer').prepend(toggle);
 const setCalm=()=>{document.body.classList.toggle('calm',calm);toggle.textContent=calm?'🌊 Activar el movimiento del mar':'⏸ Pausar el movimiento del mar'};setCalm();
 toggle.onclick=()=>{calm=!calm;try{localStorage.setItem('concha-calm',calm?'1':'0')}catch{}setCalm()};
 [['home','🏠'],['menu','🐟'],['order','🧺'],['help','🛎️'],['account','🧾']].forEach(([p,i])=>$(`.quick-nav [data-page=${p}] .quick-nav-icon`).textContent=i);
-const guide=make('div','guide','<button class="crab" aria-label="Cangrejo guía: toca para saludar">🦀</button><div class="say"><div id="say" aria-live="polite"></div><div class="steps"><span>1. Elige</span><span>2. Revisa</span><span>3. Confirma</span></div></div>');$('#app').prepend(guide);
+const guide=make('div','guide','<button class="crab" aria-label="Cangrejo guía: toca para saludar">🦀</button><div class="say"><div id="say" aria-live="polite"></div><div class="steps"><span>1. Elige</span><span>2. Revisa</span><span>3. Confirma</span></div></div><button class="guide-close" type="button" aria-label="Ocultar guía">×</button>');$('#app').prepend(guide);
 const tips={home:'¡Hola! Soy tu cangrejo guía. Toca «Carta» para empezar.',menu:'Toca «Agregar» en el plato que te provoque.',order:'Aquí ves tu pedido y el tiempo para cambiarlo.',help:'¿Necesitas algo? Toca un botón y avisamos.',account:'Este es el total de tu mesa.'};
 const jokes=['¡Ese ceviche no se va a comer solo!','Yo camino de lado, pero tu pedido va derecho.','¿Una chicha heladita para la marea alta?'];let j=0;
 const update=()=>{const page=$('[data-page-view]:not([hidden])').dataset.pageView;$('#say').textContent=tips[page];const step=pending().length?2:state.cart.length?1:ordered().length?-1:0;$$('.steps span').forEach((s,i)=>s.classList.toggle('on',i===step))};
-$('.crab').onclick=e=>{const c=e.currentTarget;c.classList.remove('hi');void c.offsetWidth;c.classList.add('hi');$('#say').textContent=jokes[j++%jokes.length]};
+$('.crab').onclick=e=>{if(guide.classList.contains('is-collapsed')){$('.guide-close').click();return}const c=e.currentTarget;c.classList.remove('hi');void c.offsetWidth;c.classList.add('hi');$('#say').textContent=jokes[j++%jokes.length]};
+$('.guide-close').onclick=()=>{guide.classList.toggle('is-collapsed');$('.guide-close').textContent=guide.classList.contains('is-collapsed')?'＋':'×';$('.guide-close').setAttribute('aria-label',guide.classList.contains('is-collapsed')?'Mostrar guía':'Ocultar guía')};
 const obs=new MutationObserver(update);$$('[data-page-view]').forEach(v=>obs.observe(v,{attributes:true,attributeFilter:['hidden']}));
 const oldRefresh=refresh;refresh=()=>{oldRefresh();update()};
 const icon=d=>/pulpo/i.test(d.name)?'🐙':/langostino/i.test(d.name)?'🦐':/concha|chorito|pantera/i.test(d.name)?'🐚':/pato/i.test(d.name)?'🦆':/cabrito|seco/i.test(d.name)?'🍲':/pollo|cuy|lomo|papa|tamal|choclo/i.test(d.name)?'🍽️':d.category==='Bebidas'?'🥤':d.category==='Cócteles'?'🍹':/arroz|chaufa|tacu/i.test(d.name)?'🥘':'🐟';
