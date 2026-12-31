@@ -13,6 +13,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="La Gran Concha Norteña · Carta digital">
   <meta name="twitter:description" content="Ceviches, mariscos y comida criolla para compartir en Cusco.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%9A%3C/text%3E%3C/svg%3E">
   <title>La Gran Concha Norteña | Carta digital en Cusco</title>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"La Gran Concha Norteña","servesCuisine":["Cocina peruana","Cevichería","Comida criolla"],"telephone":"+51 967 781 862","address":{"@type":"PostalAddress","streetAddress":"Urb. Manuel Prado, Av. Machupicchu J-8","addressLocality":"Cusco","addressCountry":"PE"},"sameAs":["https://instagram.com/lagranconchanortena","https://www.facebook.com/lagranconchanortena"]}</script>
   <style>
@@ -62,7 +63,7 @@ body[data-view=home] .brand span{display:none}
 .footer-links a,.calm-btn{display:inline-flex;min-height:44px;align-items:center;text-decoration:underline;text-underline-offset:3px}
 .section-title{font-size:clamp(2rem,4vw,2.7rem);letter-spacing:-.045em}
 .menu-tools{display:flex;align-items:center;gap:28px;padding-block:20px}
-.search{position:relative;flex:auto;margin-left:auto;max-width:420px}
+.search{position:relative;flex:auto;margin-left:auto;max-width:420px;grid-column:1/-1}
 .search svg{position:absolute;top:13px;left:14px;width:20px;color:var(--muted)}
 .search input,.note-input,.line-note{display:block;font-size:16px;width:100%;min-width:0;min-height:46px;padding:10px 13px;border-radius:10px;background:#fffdf6;border:1px solid #bdc9c3}
 .search input{background:#f1efe4;border-color:transparent;padding-left:42px;border-radius:24px}
@@ -307,7 +308,7 @@ a.button:active{transform:scale(.97)}
 .search input,.note-input,.line-note{transition:border-color var(--tap) ease,background-color var(--react) ease,box-shadow var(--react) ease}
 :is(.search input,.note-input,.line-note):focus{border-color:var(--sea);box-shadow:0 0 0 3px #00696016;background:white}
 .quick-nav{position:relative;isolation:isolate;order:4;flex:none;align-self:center;display:grid;
-  grid-template-columns:repeat(5,minmax(0,1fr));width:var(--dock);
+  grid-template-columns:repeat(4,minmax(0,1fr));width:var(--dock);
   padding:5px;margin:6px 0 calc(max(10px,env(safe-area-inset-bottom)));
   border-radius:26px;background:var(--ink);border:1px solid var(--ink);
   box-shadow:0 5px 12px #082d351a}
@@ -537,14 +538,13 @@ body.loading> :not(dialog){visibility:hidden}
   </template>
   <header class="topbar">
     <div class="shell topbar-inner">
-      <a class="brand" href="#inicio" data-page="home" aria-label="La Gran Concha Norteña, inicio"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#073e48" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 37-1 13 12 1 9 6 9-6 12-1-1-13" fill="#f6bf60"/><path d="M32 55 5 32q-5-6 1-11-1-8 7-9 2-7 11-6 8-7 16 0 9-1 11 6 8 1 7 9 6 5 1 11Z" fill="#ed6842"/><path d="M32 54 7 21M32 53 14 13M32 53 24 7M32 54 57 21M32 53 50 13M32 53 40 7" stroke-width="1.85"/><path d="M32 43V10M22 16l6 20m14-20-6 20M14 21l8 12m28-12-8 12" stroke="#ffebad" stroke-width="2.6"/><path d="M23 54h18l-3 5H26Z" fill="#ffdb85"/></svg><span>La Gran Concha Norteña</span></a>
+      <a class="brand" href="#carta" data-page="menu" aria-label="La Gran Concha Norteña, ver la carta"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#073e48" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 37-1 13 12 1 9 6 9-6 12-1-1-13" fill="#f6bf60"/><path d="M32 55 5 32q-5-6 1-11-1-8 7-9 2-7 11-6 8-7 16 0 9-1 11 6 8 1 7 9 6 5 1 11Z" fill="#ed6842"/><path d="M32 54 7 21M32 53 14 13M32 53 24 7M32 54 57 21M32 53 50 13M32 53 40 7" stroke-width="1.85"/><path d="M32 43V10M22 16l6 20m14-20-6 20M14 21l8 12m28-12-8 12" stroke="#ffebad" stroke-width="2.6"/><path d="M23 54h18l-3 5H26Z" fill="#ffdb85"/></svg><span>La Gran Concha Norteña</span></a>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
       <span id="seatNumber"><span id="tableLabel"></span></span>
       <button class="cart-trigger" data-action="open-cart" aria-label="Abrir carrito" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M4 7H20L21 21H3ZM8 9V6C8 1 16 1 16 6V9"/></svg><span id="cartCount" aria-live="polite">0</span></button>
     </div>
   </header>
-  <nav class="quick-nav" id="quickNav" aria-label="Navegación"><span class="nav-light" aria-hidden="true" data-marker hidden></span><button data-page="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></svg><span>Inicio</span></button>
-<button data-page="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 5Q8 3 12 6Q16 3 21 5V20Q16 18 12 21Q8 18 3 20ZM12 6V21"/></svg><span>Carta</span></button>
+  <nav class="quick-nav" id="quickNav" aria-label="Navegación"><span class="nav-light" aria-hidden="true" data-marker hidden></span><button data-page="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 5Q8 3 12 6Q16 3 21 5V20Q16 18 12 21Q8 18 3 20ZM12 6V21"/></svg><span>Carta</span></button>
 <button data-page="order" aria-label="Mi pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M6 5H4V22H20V5H18M8 3H16V7H8ZM8 12H16M8 16H13"/></svg><span id="orderTab">Mi pedido</span><span id="orderTimer" hidden></span></button>
 <button data-page="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M2 18H22M4 15C4 4 20 4 20 15ZM12 7V4M10 4H14"/></svg><span>Ayuda</span></button>
 <button data-page="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 2L8 4L12 2L16 4L19 2V22L16 20L12 22L8 20L5 22ZM9 9H15M9 13H15M9 17H12"/></svg><span>Cuenta</span></button>
@@ -616,8 +616,7 @@ body.loading> :not(dialog){visibility:hidden}
     <section class="app-page page-menu" id="menuPage" data-page-view="menu" aria-label="Carta" hidden>
       <div class="shell menu-tools">
         <h2 class="section-title" id="menuPageTitle">La carta</h2>
-        <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M16 16 21 21M18 10.5A7.5 7.5 0 1 1 3 10.5A7.5 7.5 0 0 1 18 10.5Z"/></svg><input id="dishSearch" type="search" inputmode="search" placeholder="Buscar en la carta" aria-label="Buscar en toda la carta" autocomplete="off"></label>
-        <button class="net" data-action="random" aria-label="¿No sabes qué pedir? Lanza la red"><span class="crab" aria-hidden="true"></span><span><span class="prompt">¿No sabes qué pedir? </span>Lanza la red</span></button>
+        <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M16 16 21 21M18 10.5A7.5 7.5 0 1 1 3 10.5A7.5 7.5 0 0 1 18 10.5Z"/></svg><input id="dishSearch" type="search" inputmode="search" placeholder="¿No encuentras tu plato? Búscalo" aria-label="Buscar en toda la carta" autocomplete="off"></label>
       </div>
       <nav class="categories" aria-label="Categorías"><div class="shell categories-inner" id="categories"></div></nav>
       <div class="shell">
@@ -637,21 +636,31 @@ body.loading> :not(dialog){visibility:hidden}
       <p id="helpStatus" role="status"></p>
       <button class="button button-primary" data-action="help">Llamar al mesero</button>
       <button class="button" data-action="help-done">Ya me atendieron</button>
+      <button class="button" data-action="go-bill">Pedir la cuenta</button>
     </section>
     <section class="app-page inner-page" id="accountPage" data-page-view="account" hidden aria-labelledby="accountPageTitle">
       <h2 class="section-title" id="accountPageTitle">Mi cuenta</h2>
       <div id="accountPageBody"></div>
-      <div class="actions"><button class="button button-primary" data-action="bill">Pedir la cuenta</button><button id="viewPending" class="text-button" data-page="order">Ver mi pedido</button></div>
+      <div class="actions"><button class="button button-primary" data-action="bill">Pedir la cuenta</button><a class="button" id="reviewLink" href="https://search.google.com/local/writereview?placeid=ChIJPQ9FOwfVbZERP_zSq_xBUSM" target="_blank" rel="noopener noreferrer" hidden>★ Dejar reseña en Google</a><button id="viewPending" class="text-button" data-page="order">Ver mi pedido</button></div>
     </section>
   </main>
   <footer class="footer"><details><summary>Dirección y contacto</summary>
     <p>Urb. Manuel Prado, Av. Machupicchu J-8, Cusco</p>
-    <div class="footer-links"><a href="https://wa.me/51967781862" target="_blank" rel="noopener noreferrer">Reservas por WhatsApp</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Urb.+Manuel+Prado+Av.+Machupicchu+J-8+Cusco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar</a><a href="https://instagram.com/lagranconchanortena" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+    <p>Todos los días, 9:00 a. m. a 5:00 p. m.</p>
+    <p>Venta de bebidas alcohólicas solo a mayores de 18 años.</p>
+    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=La+Gran+Concha+Norte%C3%B1a+Cusco&amp;query_place_id=ChIJPQ9FOwfVbZERP_zSq_xBUSM" target="_blank" rel="noopener noreferrer">Ver opiniones en Google</a></p>
+    <div class="footer-links"><a href="https://wa.me/51967781862" target="_blank" rel="noopener noreferrer">Reservas por WhatsApp</a><a href="https://www.google.com/maps/search/?api=1&amp;query=La+Gran+Concha+Norte%C3%B1a+Cusco&amp;query_place_id=ChIJPQ9FOwfVbZERP_zSq_xBUSM" target="_blank" rel="noopener noreferrer">Cómo llegar</a><a href="https://instagram.com/lagranconchanortena" target="_blank" rel="noopener noreferrer">Instagram</a></div>
     <button class="calm-btn"></button><button class="entry-repeat" data-action="replay">Repetir entrada</button>
   </details></footer></div></div>
 
   <dialog class="drawer" id="drawer" aria-label="Mi pedido"><div class="grip" aria-hidden="true"></div><div class="drawer-head"><h2 id="cartTitle" tabindex="-1">Carrito</h2><button data-action="close-confirm" id="reviewBack" class="review-back"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M17 10H3m7 7-7-7 7-7"/></svg>Volver al carrito</button><button class="close" data-action="close-cart" aria-label="Cerrar carrito"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M4 4 16 16M4 16 16 4"/></svg></button></div><div class="drawer-body" id="cartBody"></div><div class="drawer-foot" id="cartFoot"></div></dialog>
   <dialog class="modal" id="dishModal" aria-labelledby="dishTitle"><div class="grip" aria-hidden="true"></div><div class="modal-card"><div class="line-title"><div class="eyebrow" id="dishCategory">Plato</div><span id="lineTotal"></span></div><h2 id="dishTitle" tabindex="-1" autofocus></h2><p id="dishDescription"></p><label for="dishNote"><strong>Comentario opcional</strong></label><textarea id="dishNote" maxlength="140" class="note-input" placeholder="Sin ají, poca sal…" aria-label="Comentario para el plato"></textarea><div class="qty"><strong>Cantidad</strong><button data-action="dish-qty" data-value="-1" aria-label="Menos">−</button><output id="dishQty">1</output><button data-action="dish-qty" data-value="1" aria-label="Más">+</button></div><div class="modal-actions"><button class="button button-ghost" data-action="close-dish">Cancelar</button><button class="button button-primary" data-action="add-dish">Agregar al carrito</button></div></div></dialog>
+  <dialog class="modal" id="reviewModal" aria-labelledby="reviewAskTitle"><div class="modal-card" style="text-align:center">
+    <p aria-hidden="true" style="font-size:2rem;color:#e0a02c;margin:0">★★★★★</p><h2 id="reviewAskTitle">Cuenta solicitada</h2>
+    <p id="reviewAsk"></p>
+    <a class="button button-primary full" href="https://search.google.com/local/writereview?placeid=ChIJPQ9FOwfVbZERP_zSq_xBUSM" target="_blank" rel="noopener noreferrer" data-action="close-review">Dejar mi reseña en Google</a>
+    <button class="text-button" data-action="close-review">Ahora no</button>
+  </div></dialog>
   <dialog class="modal" id="skipModal" aria-labelledby="skipTitle" aria-describedby="decisionText"><div class="modal-card">
     <h2 id="skipTitle"></h2>
     <div id="decisionDetails"></div>
@@ -978,6 +987,7 @@ const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().t
       btn.disabled=!items.length||state.bill;
       $('#viewPending').hidden=!pending().length&&!state.cart.length;
       btn.hidden=state.bill||!items.length;
+      $('#reviewLink').hidden=!state.bill;
       const status=state.bill?'Cuenta solicitada.':!items.length?'No hay pedidos confirmados.':pending().length?'Este total incluye los pedidos que aún están en espera.':'';
       $('#accountPageBody').innerHTML=`${lines(items)}<div class="total account-summary"><span>Total</span><strong>${money(sum(items))}</strong></div>
         <p role="status">${status}</p>${state.cart.length?'<small>El carrito sin confirmar no se incluye.</small>':''}`;
@@ -1147,7 +1157,7 @@ const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().t
     }
     function chooseTab(page,animate){
       const nav=$('#quickNav'),next=nav.querySelector('[data-page="'+page+'"]');
-      const changed=!next.classList.contains('is-active');
+      const changed=!!next&&!next.classList.contains('is-active');
       nav.querySelectorAll('button').forEach(btn=>{
         btn.classList.toggle('is-active',btn===next);
         if(btn===next)btn.setAttribute('aria-current','page');
@@ -1182,7 +1192,7 @@ const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().t
     function showPage(page,initial=false,after){
       if(!Object.hasOwn(hashes,page))page='home';
       if(location.hash!==hashes[page])history.replaceState(null,'',hashes[page]);
-      if(!state.confirmed)page='home';
+      if(!state.confirmed)page='home';else if(page==='home'){page='menu';history.replaceState(null,'',hashes.menu)}
       const same=!trip&&page===currentPage;
       if(!initial&&!same)document.body.classList.add('changing');
       for(const dialog of $$('dialog[open]:not(#introScreen)'))dialog.close();
@@ -1517,7 +1527,6 @@ const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().t
     const acts={replay:startIntro,'skip-intro':()=>finishIntro(true),'confirm-table':seatGuest,'open-cart':()=>drawer(true),'close-cart':()=>drawer(false),
 
       clear:()=>{$('#dishSearch').value='';renderMenu();centerCategory();$('#dishSearch').focus()},
-      random:()=>{pinchCrab($('.crab'));acts['open-dish'](dishes[Math.floor(Math.random()*dishes.length)].id)},
       category:v=>{
         if(!categories.some(c=>c.name===v)||(v===activeCategory&&!$('#dishSearch').value))return;
         const direction=categories.findIndex(c=>c.name===v)<categories.findIndex(c=>c.name===activeCategory)?-1:1;
@@ -1530,7 +1539,9 @@ const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().t
       },
       help:()=>{state.help=true;refresh();pinchCrab($('.helper'));$('[data-action="help-done"]').focus({preventScroll:true})},
       'help-done':()=>{state.help=false;refresh();$('[data-action="help"]').focus({preventScroll:true})},
-      bill:()=>{if(!ordered().length||state.bill)return;state.bill=true;refresh()},
+      bill:()=>{if(!ordered().length||state.bill)return;state.bill=true;refresh();$('#reviewAsk').textContent='Anotamos la cuenta de la mesa '+table+'. Mientras llega, ¿nos cuentas qué te pareció?';$('#reviewModal').showModal()},
+      'close-review':()=>setTimeout(()=>$('#reviewModal').close()),
+      'go-bill':()=>{if(!ordered().length)return toast('Primero confirma un pedido');showPage('account',false,()=>{state.bill?$('#reviewModal').showModal():acts.bill()})},
       'open-dish':v=>{if(!state.confirmed)return welcome();selectedDish=dishes.find(d=>d.id===+v);if(!selectedDish)return toast("Plato no disponible");qty=1;$('#dishQty').textContent=1;$('#dishCategory').textContent=selectedDish.category;$('#dishTitle').textContent=selectedDish.name;$('#lineTotal').textContent=money(selectedDish.price);$('#dishDescription').textContent=`${selectedDish.description}`;$('#dishNote').value='';$('#dishModal').showModal();$('#dishModal').scrollTop=0;syncQuantity()},
       'dish-qty':v=>{qty=Math.min(20,Math.max(1,qty+ +v));syncQuantity();advanceNumber($('#dishQty'),Number(v))},'close-dish':()=>$('#dishModal').close(),
       'add-dish':()=>{if(!selectedDish||!$('#dishModal').open)return;const d=selectedDish,n=$('#dishNote').value.trim(),same=state.cart.find(i=>i.id===d.id&&i.note===n);if(same&&same.qty+qty>9999)return;same?same.qty+=qty:state.cart.push({id:d.id,name:d.name,price:d.price,note:n,qty});$('#dishModal').close();refresh();toast('Agregado al carrito')},
